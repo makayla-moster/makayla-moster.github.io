@@ -1,0 +1,29 @@
+{
+  "projects": [
+    {
+      "title": "Investigating Teamwork Improvements through a Context-Aware AI + Discord Bot",
+      "status": "Current project",
+      "description": "",
+      "posters": [
+          {
+            "title": "Fall 2026 Computing Showcase Poster",
+            "url": "/slides/F26_ComputingShowcase_Nate_Hailey_Poster.pdf"
+          }
+      ],
+      "students": [
+        {
+          "name": "Nate Wilkins",
+          "role": "Undergraduate Researcher",
+          "semester": "Fall 2026",
+          "website": ""
+        },
+        {
+          "name": "Hailey Minogue",
+          "role": "Undergraduate Researcher",
+          "semester": "Fall 2026",
+          "website": ""
+        }
+      ]
+    }
+  ]
+}

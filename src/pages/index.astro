@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+import teaching from '../data/teaching.json';
+
+// Course details are stored once in teaching.json's courseCatalog.
+// currentCourses contains the IDs of courses currently being taught.
+const currentCourses = (teaching.currentCourses ?? [])
+  .map((id) => teaching.courseCatalog?.[id])
+  .filter(Boolean);
+
+---
+
+<BaseLayout title="Makayla Moster | Research & Teaching">
+  <!-- Introduction and profile photo -->
+  <section class="grid md:grid-cols-[1.5fr_1fr] gap-10 items-center mb-16">
+    <div>
+      <p class="text-sm font-semibold mb-4 tracking-wide" style="color:var(--accent)">
+        Assistant Professor · UNC Wilmington
+      </p>
+
+      <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+        Hiya! I'm <span style="color:var(--accent)">Makayla.</span>
+      </h1>
+
+      <p class="text-lg prose-copy mb-5">
+        I'm an Assistant Professor in the Computer Science Department at the
+        University of North Carolina Wilmington. I teach primarily in the
+        <a href="https://uncw.edu/academics/majors-programs/cse-csb/information-technology-bs/">
+          Information Technology program.
+        </a>
+      </p>
+
+      <p class="prose-copy mb-7">
+        My research focuses broadly on computing education, including informal
+        learning communities, AI + computing education, and imposter phenomenon.
+      </p>
+
+      <div class="flex flex-wrap gap-3">
+        <a href="/publications/" class="action rounded-lg px-5 py-3 font-semibold">
+          Explore my research →
+        </a>
+        <a
+          href="/teaching/"
+          class="rounded-lg px-5 py-3 font-semibold bg-teal-700 hover:bg-teal-800 transition-colors"
+          style="color: white;"
+        >
+          Explore my teaching →
+        </a>
+        <a
+          href={site.cvUrl}
+          download
+          class="surface rounded-lg px-5 py-3 font-semibold"
+        >
+          Download CV ↓
+        </a>
+      </div>
+    </div>
+
+    <img
+      src="/images/makayla-moster-225-2.jpg"
+      alt="Portrait of Makayla Moster"
+      class="w-full max-w-sm mx-auto rounded-3xl object-cover shadow-xl"
+    />
+  </section>
+
+  <!-- Current courses and office hours -->
+  <section class="grid md:grid-cols-2 gap-6 mb-16">
+    <div class="surface rounded-2xl p-7">
+      <h2 class="section-title mb-4">Office Hours</h2>
+      <p class="prose-copy">{site.officeHours}</p>
+      <p class="prose-copy mt-3">
+        Questions or interested in collaborating?
+        <a href={`mailto:${site.email}`}>Get in touch.</a>
+      </p>
+    </div>
+
+    <div class="surface rounded-2xl p-7">
+      <h2 class="section-title mb-4">{teaching.currentSemester} Courses</h2>
+      {currentCourses.length > 0 ? (
+        <ul class="space-y-3">
+          {currentCourses.map((course) => (
+            <li>
+              <strong style="color:var(--accent)">{course.code}</strong>
+              {' · '}{course.title}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="prose-copy">Current courses will be announced soon.</p>
+      )}
+    </div>
+  </section>
+
+</BaseLayout>

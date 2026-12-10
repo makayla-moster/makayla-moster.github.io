@@ -1,0 +1,285 @@
+{
+  "courseCatalog": {
+    "CIT425": {
+      "code": "CIT 425",
+      "title": "Human-Computer Interfaces",
+      "institution": "UNCW"
+    },
+    "CIT213": {
+      "code": "CIT 213",
+      "title": "Introduction to Databases",
+      "institution": "UNCW"
+    },
+    "CPSC8740": {
+      "code": "CPSC 8740",
+      "title": "AI-Receptive Software Development",
+      "institution": "Clemson University"
+    },
+    "CPSC9500": {
+      "code": "CPSC 9500",
+      "title": "Graduate Seminar",
+      "institution": "Clemson University"
+    },
+    "CPSC4910_4911": {
+      "code": "CPSC 4910/4911",
+      "title": "Senior Computing Practicum",
+      "institution": "Clemson University"
+    },
+    "CPSC1010_1011": {
+      "code": "CPSC 1010/1011",
+      "title": "Computer Science I",
+      "institution": "Clemson University"
+    },
+    "CIT410": {
+      "code": "CIT 410",
+      "title": "Web Application Development",
+      "institution": "UNCW"
+    }
+  },
+  "currentSemester": "Fall 2026",
+  "currentCourses": [
+    "CIT425",
+    "CIT213"
+  ],
+  "teachingPhilosophy": [
+    "I believe students learn best when they are actively engaged in the learning process. My teaching approach emphasizes hands-on activities, collaborative learning, and real-world applications rather than traditional lectures. I strive to create an interactive classroom where students spend more time doing than listening, making learning both engaging and meaningful.",
+    "Through practical exercises, group projects, games, and peer feedback, I encourage students to explore concepts, learn from one another, and develop confidence in their abilities. My goal is to create a classroom environment where students are excited to participate, comfortable asking questions, and motivated to apply what they've learned beyond the classroom."
+  ],
+  "previousSemesters": [
+    {
+      "term": "Fall",
+      "year": 2026,
+      "institution": "UNCW",
+      "role": "Assistant Professor",
+      "courses": [
+        {
+          "id": "CIT425",
+          "details": "16 undergraduate students (1 section)"
+        },
+        {
+          "id": "CIT213",
+          "details": "13 undergraduate students (1 section)"
+        }
+      ]
+    },
+    {
+      "term": "Spring",
+      "year": 2026,
+      "institution": "UNCW",
+      "role": "Assistant Professor",
+      "courses": [
+        {
+          "id": "CIT425",
+          "details": "9 undergraduate students (1 section)"
+        },
+        {
+          "id": "CIT213",
+          "details": "11 undergraduate students (1 section)"
+        }
+      ]
+    },
+    {
+      "term": "Fall",
+      "year": 2025,
+      "institution": "UNCW",
+      "role": "Assistant Professor",
+      "courses": [
+        {
+          "id": "CIT425",
+          "details": "23 undergraduate students (1 section)"
+        },
+        {
+          "id": "CIT213",
+          "details": "9 undergraduate students (1 section)"
+        }
+      ]
+    },
+    {
+      "term": "Spring",
+      "year": 2025,
+      "institution": "UNCW",
+      "role": "Part-time Instructor",
+      "courses": [
+        {
+          "id": "CIT425",
+          "details": "9 undergraduate students (1 section, online)"
+        }
+      ]
+    },
+    {
+      "term": "Spring",
+      "year": 2025,
+      "institution": "Clemson University",
+      "role": "Graduate Teaching Assistant",
+      "courses": [
+        {
+          "id": "CPSC8740",
+          "details": "46 graduate students (1 Coursera section)"
+        }
+      ]
+    },
+    {
+      "term": "Fall",
+      "year": 2024,
+      "institution": "Clemson University",
+      "role": "Graduate Teaching Assistant",
+      "courses": [
+        {
+          "id": "CPSC8740",
+          "details": "116 graduate students (3 sections + 1 Coursera section)"
+        }
+      ]
+    },
+    {
+      "term": "Spring",
+      "year": 2024,
+      "institution": "Clemson University",
+      "role": "Graduate Teaching Assistant",
+      "courses": [
+        {
+          "id": "CPSC8740",
+          "details": "Aided in online course development"
+        }
+      ]
+    },
+    {
+      "term": "Spring",
+      "year": 2023,
+      "institution": "Clemson University",
+      "role": "Graduate Teaching Assistant",
+      "courses": [
+        {
+          "id": "CPSC9500",
+          "details": "6 graduate students"
+        },
+        {
+          "id": "CPSC4910_4911",
+          "details": "Lead GTA · 94 undergraduate students (6 sections)"
+        }
+      ]
+    },
+    {
+      "term": "Fall",
+      "year": 2022,
+      "institution": "Clemson University",
+      "role": "Graduate Teaching Assistant",
+      "courses": [
+        {
+          "id": "CPSC4910_4911",
+          "details": "Lead GTA · 77 undergraduate students (3 sections)"
+        }
+      ]
+    },
+    {
+      "term": "Spring",
+      "year": 2022,
+      "institution": "Clemson University",
+      "role": "Graduate Teaching Assistant",
+      "courses": [
+        {
+          "id": "CPSC4910_4911",
+          "details": "72 undergraduate students (3 sections)"
+        }
+      ]
+    },
+    {
+      "term": "Fall",
+      "year": 2021,
+      "institution": "Clemson University",
+      "role": "Graduate Teaching Assistant",
+      "courses": [
+        {
+          "id": "CPSC4910_4911",
+          "details": "60 undergraduate students (3 sections)"
+        }
+      ]
+    },
+    {
+      "term": "Spring",
+      "year": 2021,
+      "institution": "Clemson University",
+      "role": "Graduate Teaching Assistant",
+      "courses": [
+        {
+          "id": "CPSC4910_4911",
+          "details": "87 undergraduate students (4 sections)"
+        }
+      ]
+    },
+    {
+      "term": "Fall",
+      "year": 2020,
+      "institution": "Clemson University",
+      "role": "Graduate Teaching Assistant",
+      "courses": [
+        {
+          "id": "CPSC1010_1011",
+          "details": "55 undergraduate students (3 sections)"
+        }
+      ]
+    },
+    {
+      "term": "Fall",
+      "year": 2019,
+      "institution": "Clemson University",
+      "role": "Graduate Teaching Assistant",
+      "courses": [
+        {
+          "id": "CPSC1010_1011",
+          "details": "65 undergraduate students (3 sections)"
+        }
+      ]
+    }
+  ],
+  "otherTeaching": [
+    {
+      "title": "STEM Penpal",
+      "institution": "Letters to a Prescientist",
+      "years": [
+        2026
+      ],
+      "url": "https://prescientist.org"
+    },
+    {
+      "title": "EdASE Coding Camp for Autism",
+      "institution": "Clemson University",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "url": "https://edase.org"
+    },
+    {
+      "title": "Engineering Expectations",
+      "institution": "UNCW",
+      "years": [
+        2018,
+        2019
+      ]
+    }
+  ],
+  "upcomingSemesters": [
+    {
+      "term": "Spring",
+      "year": 2027,
+      "institution": "UNCW",
+      "role": "Assistant Professor",
+      "courses": [
+        {
+          "id": "CIT425",
+          "details": "Enrollment TBD (1 section)"
+        },
+        {
+          "id": "CIT213",
+          "details": "Enrollment TBD (1 section)"
+        },
+        {
+          "id": "CIT410",
+          "details": "Enrollment TBD (1 section)"
+        }
+      ]
+    }
+  ]
+}

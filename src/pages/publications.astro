@@ -1,0 +1,221 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import researchStudents from '../data/researchStudents.json';
+import { getCollection } from 'astro:content';
+const publications = await getCollection('publications');
+import interests from '../data/researchinterests.json';
+import site from '../data/site.json';
+const entries = publications.sort((a,b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title));
+const years = [...new Set(entries.map(p => p.data.year))].sort((a,b) => b-a);
+const linkLabel = (key) => key === 'pre_print' || key === 'preprint' ? 'Pre-print' : key.replaceAll('_',' ').replace(/\b\w/g, c => c.toUpperCase());
+const typeLabels = { conference: 'Conference paper', journal: 'Journal article', workshop: 'Workshop paper', dissertation: 'Dissertation', other: 'Other publication', doctoral: 'Doctoral Consortium' };
+const typeOrder = Object.keys(typeLabels);
+const categories = typeOrder.filter(type => entries.some(entry => entry.data.type === type));
+const countByType = Object.fromEntries(categories.map(type => [type, entries.filter(e => e.data.type === type).length]));
+const mediaFor = (entry, kind) => {
+  const explicit = entry.data[kind];
+  if (explicit) return explicit;
+  const links = entry.data.links;
+  const candidates = kind === 'slides' ? [links.slides, links.slide, links.presentation] : [links.poster];
+  return candidates.find(url => url && (/\.pdf(?:[?#]|$)/i.test(url) || /[?&]raw=true(?:&|$)/i.test(url) || /\.(png|jpe?g|webp|gif|svg)(?:[?#]|$)/i.test(url))) ?? null;
+};
+const mediaKind = (url) => /\.(png|jpe?g|webp|gif|svg)(?:[?#]|$)/i.test(url) ? 'image' : 'pdf';
+const pdfFor = (entry) => {
+  if (entry.data.pdf) return entry.data.pdf;
+
+  const candidates = [
+    entry.data.links.pre_print,
+    entry.data.links.preprint,
+    entry.data.links.paper
+  ];
+
+  return candidates.find(url =>
+    url && (
+      /\.pdf(?:[?#]|$)/i.test(url) ||
+      /[?&]raw=true(?:&|$)/i.test(url)
+    )
+  ) ?? null;
+};
+---
+<BaseLayout title="Research & Publications | Makayla Moster">
+  <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-5">Research & Publications</h1>
+  <section class="mb-10">
+    <h2 class="section-title mb-4">Research Interests</h2>
+    <p class="prose-copy mb-4">My research interests are broad, with a focus on computing education.</p>
+    <ul class="grid gap-3 md:grid-cols-2">
+      {interests.map(interest => <li class="surface rounded-lg px-4 py-3 prose-copy flex items-center">{interest.replace(/^\d+\.\s*/, '')}</li>)}
+    </ul>
+  </section>
+  <!-- Student researchers: edit src/data/researchStudents.json to update names and projects. -->
+  <section aria-labelledby="student-researchers-heading" class="mb-10">
+    <h2 id="student-researchers-heading" class="section-title mb-3">Student Researchers</h2>
+    <p class="prose-copy mb-4">I enjoy collaborating with students on research projects exploring computing education and emerging technologies.</p>
+    <div class="space-y-4">
+      {researchStudents.projects.map(project => (
+        <article class="surface rounded-xl p-5 md:p-6">
+          <div class="flex flex-wrap items-center gap-3 mb-3">
+            <h3 class="text-lg font-semibold" style="color:var(--accent)">{project.title}</h3>
+          </div>
+          {project.description && <p class="prose-copy mb-4">{project.description}</p>}
+          <ul class="grid gap-3 sm:grid-cols-2">
+            {project.students.map(student => (
+              <li class="rounded-lg border p-3" style="border-color:var(--line)">
+                <p class="font-semibold">{student.name}</p>
+                <p class="muted text-sm">{[student.role, student.semester].filter(Boolean).join(' · ')}</p>
+                {student.website && <a href={student.website} target="_blank" rel="noopener noreferrer" class="text-sm underline underline-offset-4">Student website</a>}
+              </li>
+            ))}
+            
+          </ul>
+          <!-- Student research posters -->
+{project.posters?.map(poster => (
+  <details class="pub-details mt-4 rounded-lg border p-4">
+    <summary class="cursor-pointer font-semibold text-sm">
+      {poster.title}
+    </summary>
+
+    <div class="mt-3">
+      <iframe
+        data-pdf-src={poster.url}
+        title={poster.title}
+        class="pub-iframe w-full rounded-lg"
+        loading="lazy"
+      ></iframe>
+
+      <a
+        href={poster.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="pub-open-link inline-block mt-3 underline underline-offset-4"
+      >
+        Open poster in a new tab ↗
+      </a>
+    </div>
+  </details>
+))}
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="mb-10">
+    <h2 class="section-title mb-3">Prospective Students</h2>
+    <p class="prose-copy">I'm always interested in working with motivated students! <a class="text-cyan-500 underline underline-offset-4" href={`mailto:${site.email}`}>Reach out by email</a> if you're interested in working with me.</p>
+  </section>
+  
+  <section aria-labelledby="publications-heading" class="mb-8">
+    <h2 id="publications-heading" class="section-title mb-3">Publications</h2>
+    <p class="prose-copy mb-4">Browse by year or filter by publication type. Expand an abstract, paper, slides, or poster when available.</p>
+    <div class="flex flex-wrap gap-2 mb-4" aria-label="Filter publications by type">
+      <button type="button" class="pub-filter pill rounded-full px-4 py-2 text-sm font-semibold" data-filter="all" aria-pressed="true">All ({entries.length})</button>
+      {categories.map(type => <button type="button" class="pub-filter pill rounded-full px-4 py-2 text-sm font-semibold" data-filter={type} aria-pressed="false">{typeLabels[type]} ({countByType[type]})</button>)}
+    </div>
+    <div class="flex flex-wrap items-center gap-3 mt-4">
+      <label for="pub-year-filter" class="text-sm font-semibold">Year</label>
+      <select id="pub-year-filter" class="pub-select rounded-lg px-3 py-2 text-sm" aria-label="Filter publications by year">
+        <option value="all">All years</option>
+        {years.map(year => <option value={String(year)}>{year}</option>)}
+      </select>
+      <button id="pub-reset" type="button" class="text-sm underline underline-offset-4">Clear filters</button>
+      <span id="pub-results" class="muted text-sm ml-auto" role="status" aria-live="polite">Showing {entries.length} publications</span>
+    </div>
+  </section>
+  <div id="publication-list">
+    {years.map(year => <section class="pub-year mb-10" aria-label={`Publications from ${year}`}>
+      <h3 class="text-2xl font-semibold mb-5">{year}</h3>
+      <div class="space-y-4">{entries.filter(p => p.data.year === year).map(entry => <article data-type={entry.data.type} data-year={entry.data.year} class="pub-entry surface rounded-xl p-5 md:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3"><span class="pill inline-block rounded-full px-3 py-1 text-xs font-semibold">{typeLabels[entry.data.type]}</span><span class="muted text-xs font-semibold">{entry.data.year}</span></div>
+        <h4 class="text-xl md:text-2xl font-bold tracking-tight leading-snug mb-3">{entry.data.title}</h4>
+        <p class="prose-copy mb-1">{entry.data.authors}</p>
+        <p class="muted text-sm italic mt-1">{entry.data.venue}</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          {Object.entries(entry.data.links).map(([label,url]) => <a href={url} target="_blank" rel="noopener noreferrer" class="pub-link pill rounded-full px-3 py-2 text-sm font-medium">{linkLabel(label)} <span class="sr-only">(opens in new tab)</span></a>)}
+          {entry.data.doi && <a href={entry.data.doi.startsWith('http') ? entry.data.doi : `https://doi.org/${entry.data.doi}`} target="_blank" rel="noopener noreferrer" class="pub-link pill rounded-full px-3 py-2 text-sm font-medium">DOI <span class="sr-only">(opens in new tab)</span></a>}
+        </div>
+        {entry.data.abstract && <details class="pub-details mt-4 rounded-lg border p-4">
+          <summary class="cursor-pointer font-semibold text-sm">Abstract</summary>
+          <p class="prose-copy mt-3 whitespace-pre-line">{entry.data.abstract}</p>
+        </details>}
+        {(['slides', 'poster'] as const).map(kind => {
+          const url = mediaFor(entry, kind);
+          if (!url) return null;
+          const label = kind === 'slides' ? 'View Slides' : 'View Poster';
+          return <details class="pub-details mt-3 rounded-lg border p-4">
+            <summary class="cursor-pointer font-semibold text-sm">{label} on this page</summary>
+            <div class="mt-3">
+              <p class="muted text-sm mb-3">If the preview does not load, open the resource in a new tab. External hosts may block embedding.</p>
+              {mediaKind(url) === 'image'
+                ? <img src={url} alt={`${kind === 'slides' ? 'Slides' : 'Poster'} for ${entry.data.title}`} class="w-full h-auto max-h-[85vh] object-contain rounded-lg" loading="lazy" />
+                : <iframe data-pdf-src={url} title={`${label}: ${entry.data.title}`} class="pub-iframe w-full rounded-lg" loading="lazy"></iframe>}
+              <a href={url} target="_blank" rel="noopener noreferrer" class="pub-open-link inline-block mt-3 underline underline-offset-4">Open {kind === 'slides' ? 'slides' : 'poster'} in a new tab</a>
+            </div>
+          </details>;
+        })}
+        {pdfFor(entry) && <details class="pub-details mt-3 rounded-lg border p-4">
+          <summary class="cursor-pointer font-semibold text-sm">Read PDF on this page</summary>
+          <div class="mt-3">
+            <p class="muted text-sm mb-3">If the PDF does not load here, use the direct link. Some external hosts prevent embedding.</p>
+            <iframe data-pdf-src={pdfFor(entry)} title={`PDF: ${entry.data.title}`} class="pub-iframe w-full rounded-lg" loading="lazy"></iframe>
+            <a href={pdfFor(entry)} target="_blank" rel="noopener noreferrer" class="pub-open-link inline-block mt-3 underline underline-offset-4">Open PDF in a new tab</a>
+          </div>
+        </details>}
+      </article>)}</div>
+    </section>)}
+  </div>
+  <p id="pub-empty" class="muted hidden" role="status">No publications match this filter.</p>
+  <script>
+    const filters = document.querySelectorAll<HTMLButtonElement>('.pub-filter');
+    const yearFilter = document.querySelector<HTMLSelectElement>('#pub-year-filter');
+    const reset = document.querySelector<HTMLButtonElement>('#pub-reset');
+    const articles = document.querySelectorAll<HTMLElement>('.pub-entry');
+    const yearSections = document.querySelectorAll<HTMLElement>('.pub-year');
+    const resultCount = document.getElementById('pub-results');
+    let selectedType = 'all';
+    const updateFilters = () => {
+      const selectedYear = yearFilter?.value ?? 'all';
+      let shown = 0;
+      articles.forEach(article => {
+        const matches = (selectedType === 'all' || article.dataset.type === selectedType) &&
+          (selectedYear === 'all' || article.dataset.year === selectedYear);
+        article.hidden = !matches;
+        if (matches) shown++;
+      });
+      yearSections.forEach(section => { section.hidden = !section.querySelector('.pub-entry:not([hidden])'); });
+      filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === selectedType)));
+      document.getElementById('pub-empty')?.classList.toggle('hidden', shown !== 0);
+      if (resultCount) resultCount.textContent = `Showing ${shown} ${shown === 1 ? 'publication' : 'publications'}`;
+    };
+    filters.forEach(button => button.addEventListener('click', () => {
+      selectedType = button.dataset.filter ?? 'all';
+      updateFilters();
+    }));
+    yearFilter?.addEventListener('change', updateFilters);
+    reset?.addEventListener('click', () => {
+      selectedType = 'all';
+      if (yearFilter) yearFilter.value = 'all';
+      updateFilters();
+    });
+    // Load embedded PDFs only when visitors expand a paper, not all at page load.
+    document.querySelectorAll<HTMLDetailsElement>('.pub-details').forEach(details => {
+      details.addEventListener('toggle', () => {
+        if (!details.open) return;
+        const iframe = details.querySelector<HTMLIFrameElement>('iframe[data-pdf-src]');
+        if (iframe && !iframe.hasAttribute('src')) iframe.src = iframe.dataset.pdfSrc || '';
+      });
+    });
+  </script>
+  <style>
+    .pub-entry[hidden], .pub-year[hidden] { display: none !important; }
+    .pub-filter[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+    .pub-details { border-color: var(--line); }
+    .pub-details summary { color: var(--accent); list-style-position: inside; }
+    .pub-details[open] { background: var(--accent-soft); }
+    .pub-link { transition: filter .15s ease, transform .15s ease; }
+    .pub-link:hover { filter: brightness(1.12); transform: translateY(-1px); text-decoration: none; }
+    .pub-select { color: var(--ink); background: var(--surface); border: 1px solid var(--line); }
+    .pub-iframe { height: min(75vh, 760px); min-height: 360px; border: 1px solid var(--line); background: white; }
+    @media (max-width: 640px) { .pub-iframe { min-height: 430px; height: 65vh; } }
+    .pub-open-link { font-weight: 600; }
+    .pub-filter:hover { filter: brightness(1.08); }
+    .pub-filter[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+  </style>
+</BaseLayout>

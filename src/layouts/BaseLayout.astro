@@ -1,0 +1,13 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+const {title = site.name, description = 'Research and teaching by Makayla Moster'} = Astro.props;
+const nav=[['Home','/'],['Research','/publications/'],['Teaching','/teaching/'],['CV','/cv/']];
+---
+<!doctype html><html lang="en" class="dark"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><link rel="icon" type="image/png" href="/images/icon.png"/><title>{title}</title><script is:inline>try{const v=localStorage.getItem('theme');document.documentElement.classList.toggle('dark',v!=='light')}catch(e){document.documentElement.classList.add('dark')}</script></head>
+<body class="min-h-screen flex flex-col"><a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-3 surface">Skip to content</a>
+<header class="border-b" style="border-color:var(--line)"><div class="max-w-6xl mx-auto px-5 py-5 flex flex-wrap gap-5 items-center justify-between"><a href="/" class="font-bold tracking-tight text-xl">Makayla Moster<span class="muted">, Ph.D.</span></a><div class="flex flex-wrap gap-4 items-center"><nav aria-label="Main navigation" class="flex flex-wrap gap-4 text-sm font-semibold">{nav.map(([label,url])=><a href={url} aria-current={Astro.url.pathname===url?'page':undefined} class:list={['hover:underline',Astro.url.pathname===url?'underline underline-offset-8':'']}>{label}</a>)}</nav><button id="theme-toggle" class="surface rounded-full px-3 py-2 text-sm" type="button" aria-label="Switch to light mode">☀ <span id="theme-label">Light mode</span></button></div></div></header>
+<main id="main" class="w-full max-w-6xl mx-auto px-5 py-12 md:py-16 flex-1"><slot/></main>
+<footer class="border-t" style="border-color:var(--line)"><div class="max-w-6xl mx-auto px-5 py-8 flex flex-wrap gap-5 justify-between items-center text-sm"><div><p class="font-semibold">{site.name}</p><a href={`mailto:${site.email}`}>{site.email}</a></div><div class="flex flex-wrap gap-4">{Object.entries(site.profiles).map(([label,url])=><a href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}</div><span class="muted">© {new Date().getFullYear()}</span></div></footer>
+<script is:inline>const b=document.getElementById('theme-toggle'),l=document.getElementById('theme-label');function sync(){const d=document.documentElement.classList.contains('dark');b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');l.textContent=d?'Light mode':'Dark mode'}sync();b.addEventListener('click',()=>{const d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}sync()});</script>
+</body></html>

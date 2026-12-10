@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import teaching from '../data/teaching.json';
+
+// All teaching experiences are grouped by verified semester.
+const semesters = [...teaching.previousSemesters].sort((a,b) => {
+  const key = (s) => Number(s.year)*10 + ({Spring:1,Summer:2,Fall:3}[s.term] ?? 0);
+  return key(b)-key(a);
+});
+const formatYears = (years) => years.join(', ');
+const getCourse = (id) => {
+  const course = teaching.courseCatalog[id];
+  if (!course) throw new Error(`Unknown course ID: ${id}. Add it to courseCatalog in teaching.json.`);
+  return course;
+};
+---
+<BaseLayout title="Teaching | Makayla Moster" description="Courses and teaching experience of Makayla Moster">
+  <header class="mb-10">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Teaching</h1>
+    <p class="prose-copy max-w-3xl">Current courses taught and my previous teaching experience.</p>
+  </header>
+
+  <section aria-labelledby="current-heading" class="mb-10">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+      <h2 id="current-heading" class="section-title">Current Courses</h2>
+      {teaching.currentSemester && <span class="muted text-sm">{teaching.currentSemester}</span>}
+    </div>
+    <div class="grid gap-4 md:grid-cols-2">
+      {teaching.currentCourses.map(id => { const course = getCourse(id); return <article class="surface rounded-2xl p-5 md:p-6">
+        <p class="font-bold text-sm mb-2" style="color:var(--accent)">{course.code}</p>
+        <h3 class="text-xl font-semibold mb-2">{course.title}</h3>
+        <p class="muted text-sm">{course.institution}</p>
+        {course.description && <p class="prose-copy mt-3">{course.description}</p>}
+        {course.url && <a class="inline-block mt-3 underline underline-offset-4" href={course.url}>Course resources</a>}
+      </article>; })}
+    </div>
+  </section>
+
+  {teaching.upcomingSemesters?.length > 0 && (
+    <section aria-labelledby="upcoming-heading" class="mb-10">
+      <h2 id="upcoming-heading" class="section-title mb-4">Upcoming Courses</h2>
+      <div class="space-y-3">
+        {teaching.upcomingSemesters.map(semester => (
+          <details class="surface rounded-xl group">
+            <summary class="cursor-pointer p-4 md:px-6 flex justify-between items-center gap-4 list-none marker:content-none">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-semibold">{semester.term} {semester.year}</span>
+                <span class="muted text-sm">{semester.institution} · {semester.role}</span>
+              </div>
+              <span aria-hidden="true" class="text-xl shrink-0 transition-transform group-open:rotate-45" style="color:var(--accent)">+</span>
+            </summary>
+            <ul class="px-4 md:px-6 pb-4 border-t" style="border-color:var(--line)">
+              {semester.courses.map(entry => {
+                const course = getCourse(entry.id);
+                return <li class="py-3"><p><strong style="color:var(--accent)">{course.code}</strong> · {course.title}</p><p class="muted text-sm">{entry.details}</p></li>;
+              })}
+            </ul>
+          </details>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section aria-labelledby="previous-heading" class="mb-10">
+    <h2 id="previous-heading" class="section-title mb-2">Previous Teaching Experience</h2>
+    <p class="prose-copy mb-4">Expand a semester to view courses taught, modality, and enrollment.</p>
+    <div class="space-y-3">
+      {semesters.map(semester => (
+        <details class="surface rounded-xl group">
+          <summary class="cursor-pointer p-4 md:px-6 flex justify-between items-center gap-4 marker:content-none list-none">
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span class="font-semibold">{semester.term} {semester.year}</span>
+              <span class="muted text-sm">{semester.institution} · {semester.role}</span>
+            </div>
+            <span aria-hidden="true" class="text-xl shrink-0 transition-transform group-open:rotate-45" style="color:var(--accent)">+</span>
+          </summary>
+          <div class="px-4 pb-4 md:px-6 md:pb-5 border-t" style="border-color:var(--line)">
+            <ul class="divide-y" style="border-color:var(--line)">
+              {semester.courses.map(entry => {
+                const id = typeof entry === 'string' ? entry : entry.id;
+                const course = getCourse(id);
+                const details = typeof entry === 'string' ? '' : entry.details;
+                return <li class="py-3">
+                  <p><strong style="color:var(--accent)">{course.code}</strong> · {course.title}</p>
+                  {details && <p class="muted text-sm mt-1">{details}</p>}
+                </li>;
+              })}
+            </ul>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="outreach-heading">
+    <h2 id="outreach-heading" class="section-title mb-4">Camps & Outreach</h2>
+    <p class="prose-copy mb-4">Summer camps and outreach opportunities that I participated in.</p>
+    <div class="grid gap-4 md:grid-cols-2">{teaching.otherTeaching.map(item => <article class="surface rounded-xl p-5">
+      <h3 class="font-semibold text-lg">{item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a> : item.title}</h3>
+      <p class="muted text-sm mt-2">{item.institution} · {formatYears(item.years)}</p>
+    </article>)}</div>
+  </section>
+</BaseLayout>

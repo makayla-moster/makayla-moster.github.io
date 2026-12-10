@@ -1,0 +1,5 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const files=[['CV','https://github.com/makayla-moster/pdfs/blob/master/cv/Moster_Makayla_CV_jobapp.pdf?raw=true'],['Teaching statement','https://github.com/makayla-moster/pdfs/blob/master/application/Moster_TeachingStatement.pdf?raw=true'],['Research statement','https://github.com/makayla-moster/pdfs/blob/master/application/Moster_ResearchStatement.pdf?raw=true']];
+---
+<BaseLayout title="Application Materials Archive | Makayla Moster"><h1 class="text-4xl font-bold mb-6">Application materials archive</h1><p class="prose-copy mb-4">These materials are from the Fall 2024 / Spring 2025 academic job market for positions beginning Fall 2025.</p><p class="prose-copy mb-6">I am not currently on the job market.</p><ul class="space-y-3">{files.map(([name,url])=><li><a href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a></li>)}</ul></BaseLayout>

@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+import site from '../data/site.json';
+
+// Update the PDF path and date in site.json.
+const cvPath = site.cvUrl;
+const cvLastUpdated = site.cvLastUpdated;
+---
+
+<BaseLayout
+  title="Curriculum Vitae | Makayla Moster"
+  description="View or download the curriculum vitae of Makayla Moster."
+>
+  <!-- Page introduction -->
+  <header class="mb-8">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      Curriculum Vitae
+    </h1>
+    <p class="muted text-sm mt-3 mb-6">
+      Last updated: {cvLastUpdated}
+    </p>
+  </header>
+
+  <!-- PDF actions -->
+  <div class="flex flex-wrap gap-3 mb-6">
+    <a class="action rounded-lg px-5 py-3 font-semibold" href={cvPath} download="Makayla_Moster_CV.pdf">
+      Download CV ↓
+    </a>
+    <a
+      class="surface rounded-lg px-5 py-3 font-semibold"
+      href={cvPath}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Open in new tab ↗
+    </a>
+  </div>
+
+  <!-- Embedded document -->
+  <section class="surface rounded-2xl p-3 md:p-5" aria-label="CV PDF preview">
+    <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+      <h2 class="font-semibold text-lg">CV Preview</h2>
+      <span class="muted text-sm">PDF</span>
+    </div>
+    <object
+      data={`${cvPath}#view=FitH`}
+      type="application/pdf"
+      class="w-full rounded-xl"
+      style="height: min(78vh, 950px); min-height: 500px; background: #f8fafc;"
+      aria-label="Embedded curriculum vitae PDF"
+    >
+      <p class="prose-copy p-5">
+        Your browser cannot display this PDF inline.
+        <a href={cvPath} target="_blank" rel="noopener noreferrer">Open the CV in a new tab</a>.
+      </p>
+    </object>
+  </section>
+</BaseLayout>
