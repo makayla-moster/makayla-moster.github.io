@@ -36,9 +36,10 @@
       "institution": "UNCW"
     }
   },
-  "currentSemester": "Fall 2026",
+  "currentSemester": "Spring 2027",
   "currentCourses": [
     "CIT425",
+    "CIT410",
     "CIT213"
   ],
   "teachingPhilosophy": [
